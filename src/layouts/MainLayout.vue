@@ -32,8 +32,8 @@
         </q-item-label>
 
         <EssentialLink
-          v-for="(link, index) in essentialLinks"
-          :key="index"
+          v-for="link in essentialLinks"
+          :key="link.title"
           v-bind="link"
         />
       </q-list>
@@ -45,10 +45,15 @@
   </q-layout>
 </template>
 
-<script>
-import EssentialLink from 'components/EssentialLink.vue'
+<script setup>
+import { ref } from 'vue'
+import EssentialLink from '@/components/EssentialLink.vue'
 
-const linksList = [
+defineOptions({
+  name: 'MainLayout'
+})
+
+const essentialLinks = [
   {
     title: 'Welcome',
     icon: 'home',
@@ -73,33 +78,17 @@ const linksList = [
     title: 'Recipes',
     icon: 'restaurant',
     link: '/recipes'
-  },
+  }
   // {
   //   title: 'Links',
   //   icon: 'link',
   //   link: '/links'
   // }
-];
+]
 
-import { defineComponent, ref } from 'vue'
+const leftDrawerOpen = ref(false)
 
-export default defineComponent({
-  name: 'MainLayout',
-
-  components: {
-    EssentialLink
-  },
-
-  setup () {
-    const leftDrawerOpen = ref(false)
-
-    return {
-      essentialLinks: linksList,
-      leftDrawerOpen,
-      toggleLeftDrawer () {
-        leftDrawerOpen.value = !leftDrawerOpen.value
-      }
-    }
-  }
-})
+function toggleLeftDrawer () {
+  leftDrawerOpen.value = !leftDrawerOpen.value
+}
 </script>

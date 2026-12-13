@@ -8,8 +8,8 @@
   </q-page>
 </template>
 
-<script>
-export default {
+<script setup>
+defineOptions({
   name: 'PageLinks'
-}
+})
 </script>

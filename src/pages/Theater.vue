@@ -51,8 +51,8 @@
   </q-page>
 </template>
 
-<script>
-export default {
-  name: "PageTheater"
-};
+<script setup>
+defineOptions({
+  name: 'PageTheater'
+})
 </script>

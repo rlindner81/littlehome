@@ -5,38 +5,31 @@
       <a :href="link"><b>{{ name }}</b></a>
       <span v-if="variants && variants.length">
         [
-          <span
-            v-for="(variant, variantIndex) in variants"
-            v-bind="variant"
-            :key="variant.name"
-          >
-            <a
-              :href="variant.link">{{ variant.name }}</a>
-            <span
-              v-if="variantIndex < variants.length - 1"
-            >, </span>
-          </span>
+        <span
+          v-for="(variant, variantIndex) in variants"
+          :key="variant.name"
+        >
+          <a :href="variant.link">{{ variant.name }}</a>
+          <span v-if="variantIndex < variants.length - 1">, </span>
+        </span>
         ]
       </span><br />
 
       <!-- authors -->
       <span
         v-for="(author, authorIndex) in authors"
-        v-bind="author"
         :key="author.name"
       >
-        <a v-if="author.link"
-          :href="author.link">{{ author.name }}</a>
+        <a
+          v-if="author.link"
+          :href="author.link"
+        >{{ author.name }}</a>
         <span v-else>{{ author.name }}</span>
-        <span
-          v-if="authorIndex < authors.length - 1"
-        >, </span>
+        <span v-if="authorIndex < authors.length - 1">, </span>
       </span><br />
 
       <!-- details -->
-      <span
-        v-if="archive"
-        v-bind="archive">
+      <span v-if="archive">
         <span v-if="archive.link"><a :href="archive.link">{{ archive.name }}</a>, </span>
         <span v-else>{{ archive.name }}, </span>
       </span>
@@ -45,39 +38,40 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'CryptoPublication',
-  props: {
-    name: {
-      type: String,
-      required: true
-    },
+<script setup>
+defineOptions({
+  name: 'CryptoPublication'
+})
 
-    link: {
-      type: String,
-      default: ''
-    },
+defineProps({
+  name: {
+    type: String,
+    required: true
+  },
 
-    variants: {
-      type: Array,
-      default: () => []
-    },
+  link: {
+    type: String,
+    default: ''
+  },
 
-    authors: {
-      type: Array,
-      default: () => []
-    },
+  variants: {
+    type: Array,
+    default: () => []
+  },
 
-    archive: {
-      type: Object,
-      default: () => null
-    },
+  authors: {
+    type: Array,
+    default: () => []
+  },
 
-    details: {
-      type: String,
-      default: ''
-    }
+  archive: {
+    type: Object,
+    default: () => null
+  },
+
+  details: {
+    type: String,
+    default: ''
   }
-}
+})
 </script>

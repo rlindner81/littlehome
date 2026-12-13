@@ -131,8 +131,8 @@
   </q-page>
 </template>
 
-<script>
-export default {
-  name: "PageMath"
-};
+<script setup>
+defineOptions({
+  name: 'PageMath'
+})
 </script>

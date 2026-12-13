@@ -139,20 +139,13 @@
   </q-page>
 </template>
 
-<script>
-import CryptoPublication from "components/CryptoPublication.vue";
-import CryptoTeaching from "components/CryptoTeaching.vue";
-import publications from "./../data/crypto-publications.json";
-import teachings from "./../data/crypto-teachings.json";
+<script setup>
+import CryptoPublication from '@/components/CryptoPublication.vue'
+import CryptoTeaching from '@/components/CryptoTeaching.vue'
+import publications from '@/data/crypto-publications.json'
+import teachings from '@/data/crypto-teachings.json'
 
-export default {
-  name: "PageCrypto",
-  components: { CryptoPublication, CryptoTeaching },
-  data() {
-    return {
-      publications,
-      teachings
-    };
-  }
-};
+defineOptions({
+  name: 'PageCrypto'
+})
 </script>

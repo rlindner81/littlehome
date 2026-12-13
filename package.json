@@ -3,22 +3,21 @@
   "name": "littlehome",
   "version": "0.0.1",
   "author": "Richard Lindner <rlindner81@gmail.com>",
+  "type": "module",
   "scripts": {
-    "dev": "npx quasar dev",
-    "build": "npx quasar build"
-  },
-  "overrides": {
-    "esbuild": "^0.28.1"
+    "dev": "quasar dev",
+    "build": "quasar build"
   },
   "dependencies": {
-    "@quasar/extras": "^1.18.0",
-    "quasar": "^2.19.3",
-    "vue": "^3.5.32"
+    "@quasar/extras": "^2.1.0",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
-    "@quasar/app-vite": "^2.6.2"
+    "@quasar/app-vite": "^3.10.4"
   },
   "engines": {
-    "node": "^24 || ^22 || ^20"
+    "node": "^26 || ^24 || ^22.22.0"
   }
 }

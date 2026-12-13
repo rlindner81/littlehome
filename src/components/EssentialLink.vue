@@ -1,7 +1,6 @@
 <template>
   <q-item
     clickable
-    tag="a"
     :to="link"
     exact
   >
@@ -21,31 +20,30 @@
   </q-item>
 </template>
 
-<script>
-import { defineComponent } from 'vue'
+<script setup>
+defineOptions({
+  name: 'EssentialLink'
+})
 
-export default defineComponent({
-  name: 'EssentialLink',
-  props: {
-    title: {
-      type: String,
-      required: true
-    },
+defineProps({
+  title: {
+    type: String,
+    required: true
+  },
 
-    caption: {
-      type: String,
-      default: ''
-    },
+  caption: {
+    type: String,
+    default: ''
+  },
 
-    link: {
-      type: String,
-      default: ''
-    },
+  link: {
+    type: String,
+    default: ''
+  },
 
-    icon: {
-      type: String,
-      default: ''
-    }
+  icon: {
+    type: String,
+    default: ''
   }
 })
 </script>
